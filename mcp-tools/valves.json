@@ -1,0 +1,10 @@
+{
+  "_说明": "各工具阀门（Valves）的覆盖值，键 = 工具文件名。默认按 Docker 容器（与 Open WebUI 同一 ai_default 网络）部署，这里的地址与 Open WebUI 里的默认值一致；在宿主机直接运行时改用 valves.host.json 的写法。含密钥的项放 valves.local.json（由 deploy/export_valves.py 从 Open WebUI 数据库导出，不进版本库）。",
+  "browse": {},
+  "browser_window": {},
+  "image_gen": {},
+  "video_gen": {},
+  "lora_manager": {},
+  "run_code": {},
+  "local_files": {}
+}

@@ -1,0 +1,10 @@
+node_modules/
+out/
+dist/
+*.log
+*.tsbuildinfo
+__pycache__/
+.venv/
+mcp-tools/data/
+mcp-tools/mobile_web/
+mcp-tools/valves.local.json

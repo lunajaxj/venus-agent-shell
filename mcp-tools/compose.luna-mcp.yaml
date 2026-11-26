@@ -1,0 +1,50 @@
+# Luna MCP 工具服务（Spark A）。加入 Open WebUI 的 ai_default 网络，这样工具源码里的
+# host.docker.internal / playwright / 172.17.0.1 等地址与在 Open WebUI 容器里完全一样；
+# /app/backend/data 挂的是 Open WebUI 的数据目录，视频任务表、用户 LoRA 清单与 Open WebUI 共用。
+#
+# 启动：cd ~/luna-mcp && docker compose -f compose.luna-mcp.yaml up -d --build
+services:
+  luna-mcp:
+    build: .
+    image: luna-mcp:local
+    container_name: luna-mcp
+    restart: unless-stopped
+    init: true
+    ports:
+      - "8800:8800"
+    environment:
+      LUNA_MCP_PORT: "8800"
+      LUNA_DATA_DIR: /app/backend/data/luna
+      # 子 Agent 用的语言模型（vLLM 用 --network host，容器里经 host-gateway 访问）
+      LUNA_LLM_BASE: http://host.docker.internal:8000/v1
+      LUNA_LLM_KEY: local-vllm
+      # 联网搜索用的 SearXNG（同一 ai_default 网络）
+      LUNA_SEARXNG_URL: http://searxng:8080
+      # 出网走 A 上的代理（LoRA 下载等）；局域网 / 直连地址不走代理（与 open-webui 容器一致）
+      http_proxy: http://host.docker.internal:17898
+      https_proxy: http://host.docker.internal:17898
+      HTTP_PROXY: http://host.docker.internal:17898
+      HTTPS_PROXY: http://host.docker.internal:17898
+      no_proxy: localhost,127.0.0.1,playwright,playwright-mcp,searxng,host.docker.internal,172.17.0.1,192.168.100.1,192.168.100.2,192.168.1.20,192.168.1.11,10.0.0.11,10.0.0.12
+      NO_PROXY: localhost,127.0.0.1,playwright,playwright-mcp,searxng,host.docker.internal,172.17.0.1,192.168.100.1,192.168.100.2,192.168.1.20,192.168.1.11,10.0.0.11,10.0.0.12
+    volumes:
+      - /home/luna/ai/open-webui/data:/app/backend/data
+      - ./valves.local.json:/srv/luna/valves.local.json:ro
+      # 搜索接口密钥（可选，web_search 用）：目录里的 search_api.json，由 ~/ai/bin/searchkey 写入；挂目录而不是文件，改了立即生效
+      - /home/luna/ai/secrets:/srv/luna/secrets:ro
+      # A 的视频 ComfyUI 的 LoRA 目录（Venus「LoRA 一键安装」往这里放 Z-Image / Wan 等 LoRA）
+      - /home/luna/ai/apps/comfyui-video/models/loras:/spark/a-video-loras
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - ai_default
+    mem_limit: 2g
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+networks:
+  ai_default:
+    external: true

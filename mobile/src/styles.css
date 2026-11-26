@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 和电脑版 Venus 同一套颜色（src/renderer/src/styles.css），深色跟随手机系统 */
+:root {
+  color-scheme: light;
+  --c-page: #faf9f5;
+  --c-side: #f0eee6;
+  --c-ink: #1f1e1d;
+  --c-ink-2: #5e5c57;
+  --c-ink-3: #8f8d86;
+  --c-bubble: #e8e6de;
+  --c-accent: #d97757;
+  --c-accent-2: #c4643f;
+  --c-line: rgba(31, 30, 29, 0.1);
+  --c-card: #ffffff;
+  --c-card-2: #f4f2ec;
+  --c-code: #f1efe8;
+  --c-think: #f3f1ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --c-page: #262624;
+    --c-side: #1f1e1d;
+    --c-ink: #eceae3;
+    --c-ink-2: #b2afa6;
+    --c-ink-3: #7f7c74;
+    --c-bubble: #3a3937;
+    --c-accent: #d97757;
+    --c-accent-2: #e58a6b;
+    --c-line: rgba(236, 234, 227, 0.12);
+    --c-card: #2d2c2a;
+    --c-card-2: #343331;
+    --c-code: #1f1e1d;
+    --c-think: #2b2a28;
+  }
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--c-page);
+  color: var(--c-ink);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+textarea,
+input {
+  font: inherit;
+  font-size: 16px; /* 小于 16px iOS 会自动放大页面 */
+}
+textarea:focus,
+input:focus {
+  outline: none;
+}
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+}
+.md {
+  line-height: 1.75;
+  word-break: break-word;
+}
+.md p {
+  margin: 0.6em 0;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md table {
+  display: block;
+  overflow-x: auto;
+}
+/* Tailwind 的样式重置把列表符号去掉了，正文里要加回来 */
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md ul ul {
+  list-style: circle;
+}
+
+.md {
+  word-break: break-word;
+}
+.md > *:first-child {
+  margin-top: 0;
+}
+.md > *:last-child {
+  margin-bottom: 0;
+}
+.md p {
+  margin: 0.6em 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, serif;
+  font-weight: 600;
+  margin: 1.1em 0 0.5em;
+  line-height: 1.35;
+}
+.md h1 {
+  font-size: 1.45em;
+}
+.md h2 {
+  font-size: 1.28em;
+}
+.md h3 {
+  font-size: 1.12em;
+}
+.md ul,
+.md ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+.md li {
+  margin: 0.2em 0;
+}
+.md li > p {
+  margin: 0.2em 0;
+}
+.md blockquote {
+  border-left: 3px solid var(--c-accent);
+  margin: 0.8em 0;
+  padding: 0.1em 1em;
+  color: var(--c-ink-2);
+}
+.md a {
+  color: var(--c-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md code {
+  font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  font-size: 0.88em;
+}
+.md :not(pre) > code {
+  background: var(--c-code);
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+}
+.md pre {
+  background: var(--c-code);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  padding: 0.8em 1em;
+  overflow-x: auto;
+  margin: 0.8em 0;
+  line-height: 1.5;
+}
+.md table {
+  border-collapse: collapse;
+  margin: 0.8em 0;
+  font-size: 0.93em;
+}
+.md th,
+.md td {
+  border: 1px solid var(--c-line);
+  padding: 0.35em 0.7em;
+}
+.md th {
+  background: var(--c-card-2);
+}
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--c-line);
+  margin: 1.2em 0;
+}
+.md img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: '▍';
+  color: var(--c-accent);
+  animation: blink 1s steps(1) infinite;
+  margin-left: 1px;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 1s linear infinite;
+}

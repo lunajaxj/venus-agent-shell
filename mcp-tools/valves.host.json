@@ -1,0 +1,23 @@
+{
+  "_说明": "在 Spark A 宿主机（不用 Docker）直接运行 server.py 时，把本文件复制为 valves.local.json 再补上密钥：容器内地址换成宿主机可达的地址。",
+  "browse": {
+    "fallback_ws": "ws://172.18.0.6:3000/",
+    "llm_url": "http://127.0.0.1:8001/v1/chat/completions",
+    "health_url": "http://127.0.0.1:8001/health"
+  },
+  "image_gen": {
+    "vision_url": "http://127.0.0.1:8001/v1",
+    "extra_loras_file": "/home/luna/ai/open-webui/data/cache/extra_loras.json"
+  },
+  "lora_manager": {
+    "extra_file": "/home/luna/ai/open-webui/data/cache/extra_loras.json"
+  },
+  "run_code": {
+    "jupyter_url": "http://172.17.0.1:8899",
+    "jupyter_token": "<从 ~/ai/apps/code-sandbox/.env 里的 JUPYTER_TOKEN 复制>"
+  },
+  "local_files": {
+    "relay_url": "http://172.17.0.1:6091",
+    "tool_token": "<从 ~/ai/apps/file-relay/relay.json 里的 tool_token 复制>"
+  }
+}

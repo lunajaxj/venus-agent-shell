@@ -1,0 +1,23 @@
+# Venus 语音识别（Spark A :8890）。模型缓存在 ~/ai/models/sensevoice（首次启动从 ModelScope 下载，约 1 GB）。
+# 启动：cd ~/venus-stt && docker compose up -d --build
+services:
+  venus-stt:
+    build: .
+    image: venus-stt:local
+    container_name: venus-stt
+    restart: unless-stopped
+    init: true
+    ports:
+      - "8890:8890"
+    environment:
+      STT_THREADS: "4"
+    volumes:
+      - /home/luna/ai/models/sensevoice:/models
+    # A 上还跑着 GLM 和十来个服务，限死内存和 CPU，出问题只杀这个容器
+    mem_limit: 3g
+    cpus: 4
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"
